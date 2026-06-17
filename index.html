@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Lens & Soul | Demo Website Build by • IG @webs_by.anuj</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --white: #ffffff;
+            --black: #0a0a0a;
+            --accent: #0066ff;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { width: 100%; height: auto; display: block; }
+
+        /* Helpers */
+        .section-padding { padding: 10rem 10%; }
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: var(--black);
+            color: var(--white);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn:hover { background: var(--accent); transform: translateY(-3px); }
+        .reveal { opacity: 0; transform: translateY(40px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Navbar */
+        nav {
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        nav.scrolled { height: 70px; border-bottom: 1px solid var(--black); }
+        .logo { font-size: 1.5rem; font-family: 'Playfair Display', serif; font-weight: 700; }
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .nav-links a:hover { color: var(--accent); }
+        
+        .burger { display: none; cursor: pointer; position: relative; z-index: 1001; }
+        .burger div { width: 25px; height: 1px; background: var(--black); margin: 6px; transition: var(--transition); }
+        
+        /* Burger Animation */
+        .burger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 5px); }
+        .burger.toggle .line2 { opacity: 0; }
+        .burger.toggle .line3 { transform: rotate(45deg) translate(-5px, -5px); }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 0 0 10%;
+            overflow: hidden;
+        }
+        .hero-content { flex: 1; padding-right: 5%; }
+        .hero-title { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.1; margin-bottom: 2rem; }
+        .hero-sub { font-size: 1.1rem; margin-bottom: 3rem; max-width: 450px; opacity: 0.8; }
+        .hero-image { flex: 1; height: 100%; position: relative; }
+        .hero-image img { height: 100%; width: 100%; object-fit: cover; }
+
+        /* Marquee */
+        .marquee {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-inner {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee span {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            margin-right: 2rem;
+            letter-spacing: 2px;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* About */
+        .about { display: flex; gap: 10%; align-items: flex-start; }
+        .about-left { position: relative; flex: 1; }
+        .big-number {
+            font-size: 20rem;
+            line-height: 1;
+            font-family: 'Playfair Display', serif;
+            color: rgba(10,10,10,0.03);
+            position: absolute;
+            top: -100px; left: -50px;
+            z-index: -1;
+        }
+        .about-right { flex: 1.5; }
+        .about-right p { font-size: 1.8rem; line-height: 1.4; margin-bottom: 4rem; font-family: 'Playfair Display', serif; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .stat-item h4 { font-size: 2rem; color: var(--accent); }
+        .stat-item p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 0.5rem; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+        .service-card {
+            height: 450px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        /* Desktop Hover + Mobile Toggle Class */
+        .service-card:hover .card-inner,
+        .service-card.flipped .card-inner { 
+            transform: rotateY(180deg); 
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border: 1px solid #eee;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--white);
+        }
+        .card-back { background: var(--black); color: var(--white); transform: rotateY(180deg); }
+        .card-front h3 { font-size: 2rem; }
+        .card-back h3 { color: var(--accent); margin-bottom: 1rem; }
+        .price { font-size: 1.5rem; margin-bottom: 2rem; font-family: 'Playfair Display', serif; }
+        .card-back ul li { margin-bottom: 0.8rem; font-size: 0.9rem; opacity: 0.8; }
+
+        /* Portfolio */
+        .portfolio { background: var(--black); color: var(--white); padding-bottom: 10rem; }
+        .filter-nav { display: flex; justify-content: center; gap: 2rem; margin-bottom: 4rem; }
+        .filter-btn {
+            background: none; border: none; color: rgba(255,255,255,0.5);
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;
+            cursor: pointer; transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover { color: var(--white); }
+        
+        .masonry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+            display: block;
+        }
+        .portfolio-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+        .portfolio-overlay {
+            position: absolute; inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: var(--transition);
+        }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-tag {
+            border: 1px solid var(--white);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Testimonials */
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            padding: 4rem 0;
+        }
+        .slide { display: none; }
+        .slide.active { display: block; animation: fadeIn 0.8s ease forwards; }
+        .quote { font-size: 2.2rem; font-style: italic; margin-bottom: 2rem; line-height: 1.4; }
+        .author { text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
+        .profession { color: var(--accent); font-size: 0.8rem; margin-top: 0.5rem; }
+        
+        .slider-controls {
+            display: flex; justify-content: center; gap: 2rem; margin-top: 3rem;
+        }
+        .control-btn {
+            background: none; border: 1px solid #ddd;
+            width: 50px; height: 50px; border-radius: 50%;
+            cursor: pointer; transition: var(--transition);
+        }
+        .control-btn:hover { border-color: var(--black); background: var(--black); color: var(--white); }
+
+        /* Process */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6rem;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute; top: 25px; left: 0;
+            width: 100%; height: 1px; background: #eee;
+            z-index: -1;
+        }
+        .step { text-align: center; flex: 1; }
+        .step-num {
+            width: 50px; height: 50px; background: var(--white);
+            border: 1px solid var(--black);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 2rem; font-weight: 700;
+            transition: var(--transition);
+        }
+        .step:hover .step-num { background: var(--accent); border-color: var(--accent); color: var(--white); }
+        .step h5 { text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .step p { font-size: 0.85rem; opacity: 0.6; padding: 0 10%; }
+
+        /* Contact */
+        .contact { display: flex; gap: 10%; }
+        .contact-left { flex: 1; }
+        .contact-left h2 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 3rem; }
+        .contact-details div { margin-bottom: 1.5rem; }
+        .contact-details label { display: block; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.5rem; }
+        .contact-details p { font-size: 1.2rem; }
+
+        .contact-right { flex: 1.2; }
+        .form-group { margin-bottom: 2rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem 0;
+            border: none;
+            border-bottom: 1px solid #ddd;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        input:focus, select:focus, textarea:focus { border-bottom-color: var(--black); }
+        textarea { height: 120px; resize: none; }
+
+        /* Footer */
+        footer {
+            padding: 4rem 10%;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 992px) {
+            .section-padding { padding: 6rem 5%; }
+            .hero { flex-direction: column; padding: var(--header-height) 5% 0; text-align: center; }
+            .hero-content { padding-right: 0; padding-top: 4rem; }
+            .hero-image { width: 100%; height: 50vh; }
+            .hero-sub { margin: 0 auto 3rem; }
+            .about { flex-direction: column; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: 1fr; }
+            .masonry { grid-template-columns: repeat(2, 1fr); }
+            .process-steps { flex-direction: column; gap: 3rem; }
+            .process-steps::before { display: none; }
+            .contact { flex-direction: column; gap: 5rem; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--white); flex-direction: column; align-items: center;
+                justify-content: center; transition: 0.5s;
+            }
+            .nav-links.active { right: 0; }
+            .burger { display: block; }
+            .nav-links a { font-size: 2rem; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .masonry { grid-template-columns: 1fr; }
+            .big-number { font-size: 12rem; }
+            .hero-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">Lens & Soul</a>
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#portfolio">Work</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content reveal">
+            <h1 class="hero-title">We don't take photos.<br>We tell stories.</h1>
+            <p class="hero-sub">Ethan Cole is a Los Angeles-based photographer specializing in high-end editorial and cinematic portraiture.</p>
+            <a href="#portfolio" class="btn">View Portfolio</a>
+        </div>
+        <div class="hero-image reveal">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop" alt="Editorial Portrait">
+        </div>
+    </section>
+
+    <div class="marquee">
+        <div class="marquee-inner">
+            <span>PORTRAIT · WEDDING · COMMERCIAL · EDITORIAL · FINE ART · LOS ANGELES · </span>
+            <span>PORTRAIT · WEDDING · COMMERCIAL · EDITORIAL · FINE ART · LOS ANGELES · </span>
+            <span>PORTRAIT · WEDDING · COMMERCIAL · EDITORIAL · FINE ART · LOS ANGELES · </span>
+        </div>
+    </div>
+
+    <section id="about" class="section-padding about">
+        <div class="about-left reveal">
+            <div class="big-number">10</div>
+            <img src="https://images.unsplash.com/photo-1520390138845-fd2d229dd553?w=850&q=80" alt="Ethan Cole working" style="max-width: 400px; margin-left: auto;">
+        </div>
+        <div class="about-right reveal">
+            <p>Capturing the human essence through a lens requires more than technical skill—it demands a soul. For a decade, Lens & Soul has defined the aesthetic of modern LA lifestyle.</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <h4>10</h4>
+                    <p>Years</p>
+                </div>
+                <div class="stat-item">
+                    <h4>500+</h4>
+                    <p>Projects</p>
+                </div>
+                <div class="stat-item">
+                    <h4>24</h4>
+                    <p>Awards</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100%</h4>
+                    <p>Passion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <h2 class="reveal" style="font-size: 3rem; margin-bottom: 1rem;">Services</h2>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3 class="serif">Portraits</h3>
+                    </div>
+                    <div class="card-back">
+                        <h3 class="serif">Editorial Portrait</h3>
+                        <div class="price">$500+</div>
+                        <ul>
+                            <li>2 Hour Session</li>
+                            <li>Professional Retouching</li>
+                            <li>Studio or Location</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3 class="serif">Weddings</h3>
+                    </div>
+                    <div class="card-back">
+                        <h3 class="serif">Cinematic Wedding</h3>
+                        <div class="price">$3,500+</div>
+                        <ul>
+                            <li>Full Day Coverage</li>
+                            <li>Two Photographers</li>
+                            <li>Luxury Photo Album</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3 class="serif">Commercial</h3>
+                    </div>
+                    <div class="card-back">
+                        <h3 class="serif">Brand Campaign</h3>
+                        <div class="price">Custom Quote</div>
+                        <ul>
+                            <li>Art Direction</li>
+                            <li>Licensing Included</li>
+                            <li>High-End Production</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section-padding portfolio">
+        <div class="filter-nav reveal">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="portrait">Portrait</button>
+            <button class="filter-btn" data-filter="wedding">Wedding</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+        </div>
+        
+        <div class="masonry reveal">
+            <div class="portfolio-item" data-cat="portrait">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Portrait</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="wedding">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Wedding</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="commercial">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Commercial</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="portrait">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Portrait</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="wedding">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Wedding</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="commercial">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Commercial</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="portrait">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Portrait</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="wedding">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Wedding</span></div>
+            </div>
+            <div class="portfolio-item" data-cat="commercial">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="Work">
+                <div class="portfolio-overlay"><span class="portfolio-tag">Commercial</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="testimonial-slider" id="testimonialSlider">
+            <div class="slide active">
+                <p class="quote">"Ethan has an uncanny ability to find the light in the most unexpected places. His work isn't just photography; it's high art."</p>
+                <div class="author">Julianna Vane</div>
+                <div class="profession">Editor, Vogue LA</div>
+            </div>
+            <div class="slide">
+                <p class="quote">"We wanted our wedding to feel like a classic film. Lens & Soul delivered images that we will treasure for three lifetimes."</p>
+                <div class="author">Mark & Sarah</div>
+                <div class="profession">Private Clients</div>
+            </div>
+            <div class="slide">
+                <p class="quote">"The commercial campaign Ethan shot for our new line saw a 40% increase in engagement. Visual storytelling at its finest."</p>
+                <div class="author">Marcus Chen</div>
+                <div class="profession">CEO, Aris Fashion</div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="control-btn" id="prevBtn">&larr;</button>
+                <button class="control-btn" id="nextBtn">&rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="reveal serif" style="font-size: 3rem; text-align: center; margin-bottom: 4rem;">The Process</h2>
+        <div class="process-steps reveal">
+            <div class="step">
+                <div class="step-num">01</div>
+                <h5>Consultation</h5>
+                <p>We discuss your vision, mood boards, and objectives.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <h5>The Shoot</h5>
+                <p>A relaxed, professional environment to capture the best you.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <h5>Post-Edit</h5>
+                <p>Meticulous retouching while maintaining natural texture.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">04</div>
+                <h5>Delivery</h5>
+                <p>High-resolution digital assets and optional fine art prints.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding contact">
+        <div class="contact-left reveal">
+            <h2 class="serif">Let's make something beautiful</h2>
+            <div class="contact-details">
+                <div>
+                    <label>Inquiries</label>
+                    <p>hello@lensandsoul.com</p>
+                </div>
+                <div>
+                    <label>Studio</label>
+                    <p>821 Arts District, Los Angeles, CA</p>
+                </div>
+                <div>
+                    <label>Social</label>
+                    <p>@lensandsoul_studio</p>
+                </div>
+            </div>
+        </div>
+        <div class="contact-right reveal">
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>Select Service</option>
+                        <option>Portrait</option>
+                        <option>Wedding</option>
+                        <option>Commercial</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Tell me about your project"></textarea>
+                </div>
+                <button type="submit" class="btn">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">Lens & Soul</div>
+        <div>&copy; 2026 Ethan Cole Studio. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        // Sticky Navbar logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu logic
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        const navAnchors = document.querySelectorAll('.nav-links a');
+
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            burger.classList.toggle('toggle');
+        });
+
+        // CLOSE MENU WHEN LINK CLICKED
+        navAnchors.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                burger.classList.remove('toggle');
+            });
+        });
+
+        // MOBILE TOUCH FLIP FOR SERVICE CARDS
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // If it's a touch device or small screen, toggle class
+                if (window.innerWidth <= 992) {
+                    this.classList.toggle('flipped');
+                }
+            });
+        });
+
+        // Reveal Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-cat') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 10);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 400);
+                    }
+                });
+            });
+        });
+
+        // Testimonial Slider
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+
+        // Simple Form Submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Thank you for your inquiry, Ethan will be in touch shortly.");
+        });
+    </script>
+</body>
+</html>
